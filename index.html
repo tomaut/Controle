@@ -32,7 +32,6 @@ h1 {
     font-size: 34px;
     padding: 40px 20px;
     border-radius: 16px;
-
     background:
       linear-gradient(rgba(0,0,0,0.55), rgba(0,0,0,0.55)),
       url("https://images.unsplash.com/photo-1534438327276-14e5300c3a48?auto=format&fit=crop&w=1600&q=80");
@@ -231,17 +230,34 @@ function avaliarExtras(){
 
 function salvar(){
     localStorage.setItem("planoCompleto",JSON.stringify(dados));
+
+    localStorage.setItem("inputsAtuais", JSON.stringify({
+        muscuAtual: muscuAtual.value,
+        muscuMeta: muscuMeta.value,
+        cardioAtual: cardioAtual.value,
+        cardioMeta: cardioMeta.value,
+        jejumAtual: jejumAtual.value,
+        jejumMeta: jejumMeta.value
+    }));
+
     localStorage.setItem("extras",JSON.stringify({
         aguaAtual:aguaAtual.value,aguaMeta:aguaMeta.value,
         pesoInicial:pesoInicial.value,pesoAtual:pesoAtual.value,metaPeso:metaPeso.value
     }));
-    renderizarSemanas();renderizarGraficos();avaliarExtras();
+
+    renderizarSemanas();
+    renderizarGraficos();
+    avaliarExtras();
 }
 
 function carregar(){
     const e=JSON.parse(localStorage.getItem("extras"));
+    const i=JSON.parse(localStorage.getItem("inputsAtuais"));
     if(e) Object.keys(e).forEach(id=>document.getElementById(id).value=e[id]);
-    renderizarSemanas();renderizarGraficos();avaliarExtras();
+    if(i) Object.keys(i).forEach(id=>document.getElementById(id).value=i[id]);
+    renderizarSemanas();
+    renderizarGraficos();
+    avaliarExtras();
 }
 
 function zerar(){
